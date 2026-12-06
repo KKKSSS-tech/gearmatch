@@ -143,7 +143,13 @@ export const fr = {
   reasonGoodForUse: 'Idéal pour l\'usage choisi',
   reasonForSubject: 'Parfait pour ton sujet',
   reasonPriorityMatch: 'Correspond à tes priorités',
-  reasonGoodValue: 'Excellent rapport qualité-prix',
+  reasonGoodValue: 'Marge budgétaire',
+  matchScoreTitle: 'Points de correspondance',
+  matchPurpose: 'Correspondance avec l’usage',
+  matchSubject: 'Correspondance avec le sujet',
+  matchBudget: 'Bonus de marge budgétaire',
+  matchScoreNote: 'Ces points sont calculés à partir des données enregistrées et de tes choix. Ils ne mesurent pas les performances et ne garantissent pas la qualité. Les priorités inapplicables à ce type de matériel sont exclues. Les autres tris suivent le critère choisi.',
+  imageCreditLabel: 'Photo',
 
   // Carte résultat : graphique radar
   radarTitle: 'Équilibre des performances',

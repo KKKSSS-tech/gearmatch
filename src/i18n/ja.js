@@ -145,7 +145,13 @@ export const ja = {
   reasonGoodForUse: '選んだ用途に向いている',
   reasonForSubject: '撮りたい被写体にピッタリ',
   reasonPriorityMatch: '選んだこだわりに合っている',
-  reasonGoodValue: 'コスパが良い',
+  reasonGoodValue: '予算に余裕がある',
+  matchScoreTitle: '計算上の適合点',
+  matchPurpose: '用途との照合',
+  matchSubject: '被写体との照合',
+  matchBudget: '予算の余裕による加点',
+  matchScoreNote: '登録データと選んだ条件から計算した点数です。実測性能や品質の保証ではありません。機材タイプに当てはまらないこだわりは除外されます。おすすめ順以外では、選んだ項目で並び替えます。',
+  imageCreditLabel: '写真',
 
   // 結果カード：レーダーチャート
   radarTitle: '性能バランス',
