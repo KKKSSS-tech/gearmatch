@@ -63,7 +63,12 @@ When the user chooses new-condition results, used-market stores marked with
 
 ## Images
 
-`src/data/images.js` maps product names to verified image URLs.
+`src/data/images.js` maps product names to registered image URLs. A mapping
+alone does not verify the depicted model or its reuse terms.
+`src/data/imageCredits.js` holds individually checked source and license
+metadata separately, so regenerating the URL map cannot silently replace
+curated credit records. Credit is shown only when the registered file matches;
+otherwise the card links to the registered file page without claiming verification.
 
 Image tooling:
 

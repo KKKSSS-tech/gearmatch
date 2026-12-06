@@ -7,7 +7,7 @@ export const PRODUCT_IMAGES = {
   "Sony α9 III": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sony_ILCE-9M3_9_mar_2024a.jpg/960px-Sony_ILCE-9M3_9_mar_2024a.jpg",
   "Sony α9 II": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Sony_Alpha_A9_DSCF0221_%2834482667712%29.jpg/960px-Sony_Alpha_A9_DSCF0221_%2834482667712%29.jpg",
   "Sony α7 IV": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Sony_A7_IV_%28ILCE-7M4%29_-_by_Henry_S%C3%B6derlund_%2851739988735%29.jpg/960px-Sony_A7_IV_%28ILCE-7M4%29_-_by_Henry_S%C3%B6derlund_%2851739988735%29.jpg",
-  "Nikon Z50 II": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nikon_Z_50_0.jpg/960px-Nikon_Z_50_0.jpg",
+  "Nikon Z50 II": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Nikon_Z50II_28_nov_2024e.jpg/960px-Nikon_Z50II_28_nov_2024e.jpg",
   "Nikon Z50": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Nikon_Z_50_0.jpg/960px-Nikon_Z_50_0.jpg",
   "Nikon Zfc": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Nikon_Z_fc_3_aug_2021a.jpg/960px-Nikon_Z_fc_3_aug_2021a.jpg",
   "Nikon Z30": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Nikon_Z30.jpg/960px-Nikon_Z30.jpg",

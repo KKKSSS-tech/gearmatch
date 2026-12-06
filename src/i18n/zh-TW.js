@@ -143,7 +143,13 @@ export const zhTW = {
   reasonGoodForUse: '非常適合你選的用途',
   reasonForSubject: '完美符合你的拍攝題材',
   reasonPriorityMatch: '符合你看重的面向',
-  reasonGoodValue: 'CP值超高',
+  reasonGoodValue: '預算有餘裕',
+  matchScoreTitle: '條件配對分數',
+  matchPurpose: '用途配對',
+  matchSubject: '拍攝對象配對',
+  matchBudget: '預算餘裕加分',
+  matchScoreNote: '分數依據已登錄資料與所選條件計算，並非實測效能或品質保證。不適用於該器材類型的偏好會被排除。其他排序方式按所選條件排列。',
+  imageCreditLabel: '圖片',
 
   // 結果卡片：雷達圖
   radarTitle: '性能平衡',

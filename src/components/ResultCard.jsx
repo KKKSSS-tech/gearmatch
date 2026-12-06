@@ -6,6 +6,7 @@ import { track } from '../lib/thirdParty'
 import RadarChart from './RadarChart'
 import Icon from './Icon'
 import { PRODUCT_IMAGES } from '../data/images'
+import { getImageSource, getVerifiedImageCredit } from '../data/imageCredits'
 import { PRODUCT_YEARS } from '../data/years'
 import { STRENGTHS, SENSORS } from '../i18n/strengths'
 
@@ -37,6 +38,8 @@ function ResultCard({ item, rank, region, condition, grade = [], t, lang }) {
   const radar = radarData(item, t)
   const img = PRODUCT_IMAGES[item.name]
   const showImg = img && !imgFailed
+  const imageCredit = getVerifiedImageCredit(item.name, img)
+  const imageSource = getImageSource(img)
   const year = PRODUCT_YEARS[item.name]
   // レンズ固定機はマウントを出さない（交換レンズ用マウントと紛らわしいため）
   const showMount = !!item.mount && !FIXED_LENS_CAMERAS.has(item.name)
@@ -99,6 +102,10 @@ function ResultCard({ item, rank, region, condition, grade = [], t, lang }) {
             </div>
           </div>
 
+          {showImg && imageSource && (
+            <p className="card-image-credit">{t.imageCreditLabel}: <a href={imageSource.source} target="_blank" rel="noopener noreferrer">{imageCredit?.author ?? imageSource.label} ↗</a>{imageCredit && <> · <a href={imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{imageCredit.license} ↗</a></>}</p>
+          )}
+
           <div className="tags">
             {(item.strengths || []).map((s) => (
               <span key={s} className="tag">{trStrength(s)}</span>
@@ -110,6 +117,22 @@ function ResultCard({ item, rank, region, condition, grade = [], t, lang }) {
               {t.recommendReason}
               {item.reasons.map((key) => t[key] ?? key).join(' / ')}
             </div>
+          )}
+          {item.matchBreakdown && (
+            <details className="match-breakdown">
+              <summary>{t.matchScoreTitle}: {item.score}</summary>
+              <ul>
+                {item.matchBreakdown.map(({ kind, key, points }) => (
+                  <li key={kind === 'priority' ? key : kind}>
+                    <span>{kind === 'priority'
+                      ? (t.priorityOptions?.find((option) => option.value === key)?.label ?? key)
+                      : ({ purpose: t.matchPurpose, subject: t.matchSubject, budget: t.matchBudget })[kind]}</span>
+                    <span>+{points}</span>
+                  </li>
+                ))}
+              </ul>
+              <p>{t.matchScoreNote}</p>
+            </details>
           )}
         </div>
 

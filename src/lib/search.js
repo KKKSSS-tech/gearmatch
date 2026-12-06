@@ -119,8 +119,8 @@ function bokehScore(item) {
 
 // 1製品に点数と「おすすめ理由」を付ける
 function scoreItem(item, choices) {
-  let score = 0
   const reasons = []
+  const matchBreakdown = []
 
   const wantUses = NEEDS[choices.purpose] || []
   // データの use:['both'] は「写真も映像も」のオールラウンドなので、選んだ用途すべてに合致扱い
@@ -128,36 +128,39 @@ function scoreItem(item, choices) {
   const useHits = itemUse.includes('both')
     ? wantUses.length
     : wantUses.filter((u) => itemUse.includes(u)).length
+  let purposePoints = useHits * 2
   if (useHits > 0) {
-    score += useHits * 2
     reasons.push('reasonGoodForUse')
   }
   // 用途をはっきり指定（写真のみ/動画のみ）したら、その用途を明示的に持つ機種を一段優遇する。
   // （use:['video','both'] の動画寄りボディが「写真メイン」で写真専用機と同点に並ぶのを防ぐ）
   if (choices.purpose && choices.purpose !== 'both' && itemUse.includes(choices.purpose)) {
-    score += 1
+    purposePoints += 1
   }
+  matchBreakdown.push({ kind: 'purpose', points: purposePoints })
 
   // 被写体との相性（焦点距離まで考慮）
   const subj = subjectScore(item, choices.subject)
+  if (item.focalType && choices.subject) matchBreakdown.push({ kind: 'subject', points: subj })
   if (subj > 0) {
-    score += subj
     reasons.push('reasonForSubject')
   }
 
   // 中古を選んだら実効価格（選択ランクの係数込み）でコスパ判定する（予算フィルタ・表示と一貫させる）
   const priceFactor = usedFactorFor(choices.condition, choices.grade)
   const budget = choices.budget || Infinity
+  let budgetPoints = 0
   if (budget !== Infinity && item.price * priceFactor <= budget * 0.7) {
     // 「安いだけの旧型・低性能機」を上位に出さないため、コスパ加点は
     // 比較的新しく、かつ画質が一定以上のボディに限る（レンズは focalType を持つので常に対象）。
     const recent = (PRODUCT_YEARS[item.name] || 0) >= 2019
     const decent = item.focalType || ((item.params && item.params.imageQuality) || 0) >= 3
     if (recent && decent) {
-      score += 1
+      budgetPoints = 1
       reasons.push('reasonGoodValue')
     }
   }
+  if (budget !== Infinity) matchBreakdown.push({ kind: 'budget', points: budgetPoints })
   // こだわり（任意・複数）：選んだ観点が強い製品を加点して上位に出す
   const prio = choices.priorities || []
   if (prio.length) {
@@ -193,15 +196,16 @@ function scoreItem(item, choices) {
         gained = PRIORITY_KW[k].some((w) => hay.includes(w.toLowerCase())) ? 3 : 0
       }
       if (gained > 0) {
-        score += gained
         priorityHit = true
       }
+      matchBreakdown.push({ kind: 'priority', key: k, points: gained })
     }
     // こだわりが効いたことをカードでも示す（「選んだこだわりに合っている」）
     if (priorityHit) reasons.push('reasonPriorityMatch')
   }
 
-  return { ...item, score, reasons }
+  const score = matchBreakdown.reduce((total, part) => total + part.points, 0)
+  return { ...item, score, reasons, matchBreakdown }
 }
 
 // 用途を強く指定したときの足切り（both は緩い）。

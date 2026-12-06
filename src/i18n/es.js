@@ -143,7 +143,13 @@ export const es = {
   reasonGoodForUse: 'Ideal para tu uso elegido',
   reasonForSubject: 'Perfecto para tu sujeto',
   reasonPriorityMatch: 'Coincide con tus prioridades',
-  reasonGoodValue: 'Excelente relación calidad-precio',
+  reasonGoodValue: 'Margen de presupuesto',
+  matchScoreTitle: 'Puntos de coincidencia',
+  matchPurpose: 'Coincidencia de uso',
+  matchSubject: 'Coincidencia con el sujeto',
+  matchBudget: 'Bonificación por margen de presupuesto',
+  matchScoreNote: 'Son puntos calculados a partir de los datos registrados y tus elecciones, no mediciones de rendimiento ni garantías de calidad. Se excluyen las prioridades que no corresponden al tipo de equipo. Otras opciones de ordenación usan el criterio elegido.',
+  imageCreditLabel: 'Foto',
 
   // Tarjeta de resultado: gráfico radar
   radarTitle: 'Balance de rendimiento',

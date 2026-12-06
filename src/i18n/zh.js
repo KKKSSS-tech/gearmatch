@@ -143,7 +143,13 @@ export const zh = {
   reasonGoodForUse: '非常适合你选择的用途',
   reasonForSubject: '完美匹配你的拍摄题材',
   reasonPriorityMatch: '符合你看重的方面',
-  reasonGoodValue: '性价比超高',
+  reasonGoodValue: '预算有余量',
+  matchScoreTitle: '条件匹配分',
+  matchPurpose: '用途匹配',
+  matchSubject: '拍摄对象匹配',
+  matchBudget: '预算余量加分',
+  matchScoreNote: '分数根据已登记的数据和所选条件计算，并非实测性能或质量保证。不适用于该器材类型的偏好会被排除。其他排序方式按所选条件排列。',
+  imageCreditLabel: '图片',
 
   // 结果卡片：雷达图
   radarTitle: '性能平衡',

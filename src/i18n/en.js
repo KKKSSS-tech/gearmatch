@@ -144,7 +144,13 @@ export const en = {
   reasonGoodForUse: 'Great for your chosen use',
   reasonForSubject: 'Perfect for your subject',
   reasonPriorityMatch: 'Matches your priorities',
-  reasonGoodValue: 'Good value for money',
+  reasonGoodValue: 'Budget margin',
+  matchScoreTitle: 'Match points',
+  matchPurpose: 'Use match',
+  matchSubject: 'Subject match',
+  matchBudget: 'Budget margin bonus',
+  matchScoreNote: 'These points are calculated from stored data and your selections, not measured performance or a quality guarantee. Priorities that do not apply to this gear type are excluded. Other sort options use their selected criterion.',
+  imageCreditLabel: 'Photo',
 
   // Result card: radar chart
   radarTitle: 'Performance balance',

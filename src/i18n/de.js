@@ -143,7 +143,13 @@ export const de = {
   reasonGoodForUse: 'Ideal für deinen Verwendungszweck',
   reasonForSubject: 'Perfekt für dein Motiv',
   reasonPriorityMatch: 'Passt zu deinen Prioritäten',
-  reasonGoodValue: 'Gutes Preis-Leistungs-Verhältnis',
+  reasonGoodValue: 'Budgetspielraum',
+  matchScoreTitle: 'Übereinstimmungspunkte',
+  matchPurpose: 'Übereinstimmung mit dem Einsatz',
+  matchSubject: 'Übereinstimmung mit dem Motiv',
+  matchBudget: 'Bonus für Budgetspielraum',
+  matchScoreNote: 'Die Punkte werden aus den gespeicherten Daten und deiner Auswahl berechnet. Sie sind keine Leistungsmessung oder Qualitätsgarantie. Nicht zum Gerätetyp passende Prioritäten werden ausgeschlossen. Andere Sortieroptionen folgen dem gewählten Kriterium.',
+  imageCreditLabel: 'Foto',
 
   // Ergebniskarte: Radar-Diagramm
   radarTitle: 'Leistungsbalance',

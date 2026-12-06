@@ -223,6 +223,31 @@ describe('被写体スコア（レンズ）', () => {
 })
 
 describe('こだわり加点', () => {
+  it('reports every applicable selected priority, including zero, and preserves the computed score', () => {
+    const result = searchLenses([
+      { name: 'Test 50mm F1.8', brand: 'Test', mount: 'Sony E', focalType: 'prime', focalMin: 50,
+        focalMax: 50, price: 100000, use: ['photo'], params: {}, strengths: [] },
+    ], { purpose: 'photo', subject: 'portrait', budget: 200000, mount: 'Sony E',
+      priorities: ['bokeh', 'macro', 'rawVideo'] })[0]
+    expect(result.matchBreakdown).toEqual([
+      { kind: 'purpose', points: 3 },
+      { kind: 'subject', points: 5 },
+      { kind: 'budget', points: 0 },
+      { kind: 'priority', key: 'bokeh', points: 2 },
+      { kind: 'priority', key: 'macro', points: 0 },
+    ])
+    expect(result.score).toBe(10)
+    expect(result.matchBreakdown.reduce((sum, part) => sum + part.points, 0)).toBe(result.score)
+  })
+  it('reconciles the breakdown with scores across representative camera and lens searches', () => {
+    const choices = { purpose: 'both', subject: 'animal', budget: 200000, condition: 'used',
+      grade: ['B'], priorities: ['recent', 'lowLight', 'macro', 'rawVideo', 'superTele'] }
+    for (const result of [...searchCameras(CAMERAS, choices), ...searchLenses(LENSES, choices)]) {
+      expect(result.matchBreakdown.every(({ points }) => Number.isFinite(points) && points >= 0)).toBe(true)
+      expect(result.matchBreakdown.reduce((sum, part) => sum + part.points, 0)).toBe(result.score)
+      if (!result.focalType) expect(result.matchBreakdown.some(({ kind }) => kind === 'subject')).toBe(false)
+    }
+  })
   it("macro 選択で本物のマクロレンズが上位に来る", () => {
     const res = searchLenses(LENSES, { purpose: 'photo', mount: 'Sony E', priorities: ['macro'] })
     expect(res.length).toBeGreaterThan(0)

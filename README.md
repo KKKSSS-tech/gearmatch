@@ -302,7 +302,7 @@ npm run update:data
 ```
 
 中身は `node build-images.mjs && node build-step-images.mjs` です。
-`build-images.mjs` は製品名から **Wikipedia / Wikimedia Commons の製品画像URL** を集めて `src/data/images.js` を**まるごと再生成**します（直リンク可・ライセンスが明確な画像のみ。誤画像はブランド＋型番一致で除外）。
+`build-images.mjs` は製品名から **Wikipedia / Wikimedia Commons の製品画像URL** を集めて `src/data/images.js` を**まるごと再生成**します。検索結果は個別の機種一致・再利用条件を保証しないため、採用前に確認が必要です。
 
 > ⚠️ **`build-images.mjs` の再実行は要注意。** あいまい検索を含むため、過去のQAで**手作業で削除した誤画像が復活する恐れ**があります。`src/data/images.js` のキュレーション済みエントリを壊さないよう、通常は再実行しないでください。画像を増やしたいときは、次の **`build-images-safe.mjs`（追記専用・安全版）** を使います。
 
@@ -328,7 +328,7 @@ node build-images-safe.mjs --write
 
 ### 既知の制限：製品画像のカバー率
 
-実際の製品画像があるのは **70 / 370（約19%）** です（`build-images-safe.mjs` で主要な現行人気機種＝Canon EOS R系・Nikon Z系・Fujifilm X系・Sony α系などを安全に追記済み）。画像が見つからない製品は、アプリ側で 📷 のプレースホルダにフォールバックします（壊れた画像は出ません）。
+画像の登録状況は `src/data/images.js` を参照してください。画像が見つからない、または読み込めない製品はアイコンにフォールバックします。登録画像の出典ページへのリンクと、個別に確認済みの作者・ライセンスを表示します（確認済みの記録は `src/data/imageCredits.js`）。
 
 残り（主に交換レンズや旧機種）は無料ソースに記事が無いため、**将来的に有料/商用の商品画像APIで埋める前提**です。候補（`build-images-safe.mjs` 冒頭コメントにも列挙）：
 
@@ -396,5 +396,5 @@ node build-images-safe.mjs --write
 
 ## ライセンス / クレジット
 
-- 製品画像は Wikipedia / Wikimedia Commons の、直リンク可・ライセンスが明確なものを使用しています。
+- 製品画像は Wikipedia / Wikimedia Commons の登録ファイルを参照し、個別の出典・再利用条件を確認したものには作者・ライセンスを表示します。全件の確認は未完了です。
 - 本プロジェクトは学習・実験を兼ねた個人開発プロジェクトです。
