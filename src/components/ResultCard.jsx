@@ -6,7 +6,7 @@ import { track } from '../lib/thirdParty'
 import RadarChart from './RadarChart'
 import Icon from './Icon'
 import { PRODUCT_IMAGES } from '../data/images'
-import { getImageSource, getVerifiedImageCredit } from '../data/imageCredits'
+import { getDisplayImageCredit } from '../data/imageCredits'
 import { PRODUCT_YEARS } from '../data/years'
 import { STRENGTHS, SENSORS } from '../i18n/strengths'
 
@@ -37,9 +37,8 @@ function ResultCard({ item, rank, region, condition, grade = [], t, lang }) {
   const isLens = !!item.focalType
   const radar = radarData(item, t)
   const img = PRODUCT_IMAGES[item.name]
-  const showImg = img && !imgFailed
-  const imageCredit = getVerifiedImageCredit(item.name, img)
-  const imageSource = getImageSource(img)
+  const imageCredit = getDisplayImageCredit(item.name, img)
+  const showImg = Boolean(img && imageCredit && !imgFailed)
   const year = PRODUCT_YEARS[item.name]
   // レンズ固定機はマウントを出さない（交換レンズ用マウントと紛らわしいため）
   const showMount = !!item.mount && !FIXED_LENS_CAMERAS.has(item.name)
@@ -102,8 +101,8 @@ function ResultCard({ item, rank, region, condition, grade = [], t, lang }) {
             </div>
           </div>
 
-          {showImg && imageSource && (
-            <p className="card-image-credit">{t.imageCreditLabel}: <a href={imageSource.source} target="_blank" rel="noopener noreferrer">{imageCredit?.author ?? imageSource.label} ↗</a>{imageCredit && <> · <a href={imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{imageCredit.license} ↗</a></>}</p>
+          {showImg && (
+            <p className="card-image-credit">{t.imageCreditLabel}: <a href={imageCredit.source} target="_blank" rel="noopener noreferrer">{imageCredit.author} ↗</a> · <a href={imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">{imageCredit.license} ↗</a></p>
           )}
 
           <div className="tags">

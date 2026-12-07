@@ -67,8 +67,11 @@ When the user chooses new-condition results, used-market stores marked with
 alone does not verify the depicted model or its reuse terms.
 `src/data/imageCredits.js` holds individually checked source and license
 metadata separately, so regenerating the URL map cannot silently replace
-curated credit records. Credit is shown only when the registered file matches;
-otherwise the card links to the registered file page without claiming verification.
+curated credit records. `src/data/sourceImageCredits.js` holds source-reported
+Wikimedia metadata, not individually verified model or licensing clearance.
+The card displays a photo only with a matching stored credit. Files with
+unresolved identity, missing or complex attribution, or custom conditions
+are withheld and use the existing icon. Changing the URL invalidates its credit.
 
 Image tooling:
 
