@@ -95,6 +95,89 @@ describe('publisher readiness', () => {
       expect(html, lang).not.toContain('undefined')
     }
   })
+  it('uses file-bound source metadata and withholds disputed or incomplete product photos', async () => {
+    const { PRODUCT_IMAGES } = await import('../../data/images.js')
+    const { SOURCE_IMAGE_CREDITS } = await import('../../data/sourceImageCredits.js')
+    const { getDisplayImageCredit, getVerifiedImageCredit, getImageSource } = await import('../../data/imageCredits.js')
+    for (const [name, credit] of Object.entries(SOURCE_IMAGE_CREDITS)) {
+      expect(getImageSource(PRODUCT_IMAGES[name])?.source, name).toBe(credit.source)
+      expect(getDisplayImageCredit(name, PRODUCT_IMAGES[name])).toEqual(credit)
+      expect(getVerifiedImageCredit(name, PRODUCT_IMAGES[name])).toBeNull()
+      expect(credit.author).toBeTruthy()
+      expect(credit.licenseUrl).toMatch(/^https:\/\/creativecommons\.org\//)
+      expect(credit.license).toBeTruthy()
+      expect(credit.author).not.toMatch(/[<>@]|https?:/)
+    }
+    const withheld = [
+  "Sony α9 II",
+  "Canon RF 70-200mm F4 L IS USM",
+  "Canon EF 70-200mm F2.8L IS III USM",
+  "Sony α6400",
+  "Sony α6000",
+  "Canon EOS R",
+  "Canon EOS C300 Mark III",
+  "Nikon Z6 II",
+  "Nikon Z5",
+  "Nikon D7500",
+  "Panasonic LUMIX S5IIX",
+  "Olympus M.Zuiko 45mm F1.8",
+  "Olympus M.Zuiko 17mm F1.8",
+  "Panasonic LUMIX G 20mm F1.7 II ASPH",
+  "Canon EF 70-200mm F4L IS II USM",
+  "Canon EF 85mm F1.4L IS USM",
+  "Canon RF 70-200mm F2.8 L IS USM",
+  "Canon RF 10-20mm F4 L IS STM",
+  "NIKKOR Z DX 16-50mm f/3.5-6.3 VR",
+  "Olympus M.Zuiko 12-40mm F2.8 PRO",
+  "Canon EF 16-35mm F4L IS USM",
+  "Canon EF 17-40mm F4L USM"
+]
+    for (const name of withheld) {
+      expect(PRODUCT_IMAGES[name], name).toBeTruthy()
+      expect(getDisplayImageCredit(name, PRODUCT_IMAGES[name]), name).toBeNull()
+    }
+    expect(getDisplayImageCredit('Sony α1', PRODUCT_IMAGES['Sony α1 II'])).toBeNull()
+    expect(getDisplayImageCredit('Nikon Z50 II', PRODUCT_IMAGES['Nikon Z50'])).toBeNull()
+    expect(Object.keys(PRODUCT_IMAGES).filter(name => !getDisplayImageCredit(name, PRODUCT_IMAGES[name])).sort()).toEqual([...withheld].sort())
+  })
+  it('renders credited photos and a placeholder for withheld photos', async () => {
+    const { default: ResultCard } = await import('../../components/ResultCard.jsx')
+    const { PRODUCT_IMAGES } = await import('../../data/images.js')
+    const { en } = await import('../../i18n/en.js')
+    const card = (name) => renderToStaticMarkup(createElement(ResultCard, {
+      item: { name, brand: 'Sony', price: 100000 }, rank: 1, region: 'US', condition: 'new', t: en, lang: 'en',
+    }))
+    const shown = card('Sony α1 II')
+    expect(shown).toContain(PRODUCT_IMAGES['Sony α1 II'])
+    expect(shown).toContain('BobSmith810')
+    expect(shown).toContain('CC BY 4.0')
+    const withheld = card('Sony α9 II')
+    expect(withheld).not.toContain(PRODUCT_IMAGES['Sony α9 II'])
+    expect(withheld).not.toContain('card-image-credit')
+    expect(withheld).toContain('card-photo')
+    const { VERIFIED_IMAGE_CREDITS } = await import('../../data/imageCredits.js')
+    for (const [name, credit] of Object.entries(VERIFIED_IMAGE_CREDITS)) {
+      const html = card(name)
+      expect(html).toContain(`href="${credit.source}"`)
+      expect(html).toContain(`href="${credit.licenseUrl}"`)
+      expect(html).toContain(credit.author)
+    }
+  })
+  it('withholds the photo and its credit after an image load failure', async () => {
+    vi.doMock('react', async (importOriginal) => ({ ...await importOriginal(), useState: () => [true, () => {}] }))
+    try {
+      const { default: ResultCard } = await import('../../components/ResultCard.jsx')
+      const { en } = await import('../../i18n/en.js')
+      const html = renderToStaticMarkup(createElement(ResultCard, {
+        item: { name: 'Nikon Z50 II', brand: 'Nikon', price: 100000 }, rank: 1, region: 'US', condition: 'new', t: en, lang: 'en',
+      }))
+      expect(html).not.toContain('card-photo-img')
+      expect(html).not.toContain('card-image-credit')
+      expect(html).toContain('card-photo-icon')
+    } finally {
+      vi.doUnmock('react')
+    }
+  })
   it.each([null, '', 'denied', 'anything'])('does not load ads for consent %s', async (consent) => {
     vi.stubGlobal('localStorage', { getItem: () => consent })
     const appendChild = vi.fn()

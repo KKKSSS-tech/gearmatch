@@ -1,3 +1,5 @@
+import { SOURCE_IMAGE_CREDITS } from './sourceImageCredits.js'
+
 // Curated metadata is separate from the generated PRODUCT_IMAGES map.
 // These three file pages were individually checked; do not infer their credits for other files.
 export const VERIFIED_IMAGE_CREDITS = {
@@ -42,4 +44,14 @@ export function getVerifiedImageCredit(name, imageUrl) {
   const source = getImageSource(imageUrl)?.source
   const credit = VERIFIED_IMAGE_CREDITS[name]
   return credit?.source === source && source ? credit : null
+}
+
+// Source-reported metadata is distinct from individually checked credits.
+// A stale, missing, or deliberately withheld credit must not display a photo.
+export function getDisplayImageCredit(name, imageUrl) {
+  const verified = getVerifiedImageCredit(name, imageUrl)
+  if (verified) return verified
+  const source = getImageSource(imageUrl)?.source
+  const credit = SOURCE_IMAGE_CREDITS[name]
+  return source && credit?.source === source ? credit : null
 }
